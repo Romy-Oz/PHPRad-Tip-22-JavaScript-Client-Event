@@ -1,0 +1,12 @@
+$('#ctrl-Barang_Id_FKRomyOz').on('change', function(){
+
+   alert("from https://www.youtube.com/@romyoz");
+
+    var id_barang = $(this).val();   // gw ambil id dari dropdown
+
+    $.getJSON("../API/GetBarangRomyOz.php?id=" + id_barang, function(res){
+        // alert(res.HargaBarangRomyOz);
+        $('#ctrl-HargaJualRomyOz').val(res.HargaBarangRomyOz).trigger('change');
+    });
+
+});
